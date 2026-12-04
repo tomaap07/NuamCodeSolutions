@@ -365,3 +365,17 @@ html[data-theme="dark"] .button-outline-dark:hover {
   border-color: #c5cad2;
 }
 html[data-theme="dark"] .nuam-modal .eyebrow { color: #ff8589; }
+
+html[data-theme="dark"] .factor-input {
+  color: #f3f4f6;
+  background: #171b21;
+  border-color: #505965;
+  color-scheme: dark;
+}
+html[data-theme="dark"] .auth-divider span {
+  color: #d1d5db;
+  background: #20252d;
+}
+@media (max-width: 380px) {
+  .auth-chip div { display: none; }
+}
