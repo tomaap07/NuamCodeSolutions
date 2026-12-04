@@ -1201,42 +1201,54 @@ async function boot() {
   initAuditoriaPage();
 
   const isLoginPage = document.body.dataset.loginPage === "true";
-  const sessionRequest = supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+  let initialSessionResolved = false;
+  let resolveInitialSession;
+  const initialSessionPromise = new Promise((resolve) => {
+    resolveInitialSession = resolve;
+  });
+  supabase.auth.onAuthStateChange((event, session) => {
+    window.setTimeout(() => {
+      if (event === "INITIAL_SESSION" && !initialSessionResolved) {
+        initialSessionResolved = true;
+        resolveInitialSession(session);
+        return;
+      }
+
+      if (session && isLoginPage) {
+        location.replace(getPostLoginPage());
+        return;
+      }
+      if (!session && !isLoginPage) {
+        goToLoginPage();
+        return;
+      }
+      void syncSession(session).catch(() => {});
+    }, 0);
+  });
+
   let timeoutId;
-  const sessionResult = await Promise.race([
-    sessionRequest,
+  const initialSession = await Promise.race([
+    initialSessionPromise,
     new Promise((resolve) => {
-      timeoutId = window.setTimeout(() => resolve({ data: { session: null } }), 2500);
+      timeoutId = window.setTimeout(() => resolve(null), 1500);
     }),
   ]);
   window.clearTimeout(timeoutId);
-  const session = sessionResult?.data?.session ?? null;
+  initialSessionResolved = true;
 
-  if (!session && !isLoginPage) {
+  if (!initialSession && !isLoginPage) {
     goToLoginPage();
     return;
   }
 
   document.documentElement.dataset.authReady = "true";
-  if (session && isLoginPage) {
+  if (initialSession && isLoginPage) {
     location.replace(getPostLoginPage());
     return;
   }
 
   if (isLoginPage) openAuthModal();
-  void syncSession(session).catch(() => {});
+  void syncSession(initialSession).catch(() => {});
+}
 
-  supabase.auth.onAuthStateChange((_event, nextSession) => {
-    window.setTimeout(() => {
-      if (nextSession && isLoginPage) {
-        location.replace(getPostLoginPage());
-        return;
-      }
-      if (!nextSession && !isLoginPage) {
-        goToLoginPage();
-        return;
-      }
-      void syncSession(nextSession).catch(() => {});
-    }, 0);
-  });
-}boot();
+boot();
