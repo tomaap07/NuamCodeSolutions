@@ -1201,30 +1201,42 @@ async function boot() {
   initAuditoriaPage();
 
   const isLoginPage = document.body.dataset.loginPage === "true";
-  const { data } = await supabase.auth.getSession();
-  if (!data.session && !isLoginPage) {
+  const sessionRequest = supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+  let timeoutId;
+  const sessionResult = await Promise.race([
+    sessionRequest,
+    new Promise((resolve) => {
+      timeoutId = window.setTimeout(() => resolve({ data: { session: null } }), 2500);
+    }),
+  ]);
+  window.clearTimeout(timeoutId);
+  const session = sessionResult?.data?.session ?? null;
+
+  if (!session && !isLoginPage) {
     goToLoginPage();
     return;
   }
+
   document.documentElement.dataset.authReady = "true";
-  if (data.session && isLoginPage) {
+  if (session && isLoginPage) {
     location.replace(getPostLoginPage());
     return;
   }
-  await syncSession(data.session);
+
   if (isLoginPage) openAuthModal();
+  void syncSession(session).catch(() => {});
 
-  supabase.auth.onAuthStateChange(async (_event, session) => {
-    if (session && isLoginPage) {
-      location.replace(getPostLoginPage());
-      return;
-    }
-    if (!session && !isLoginPage) {
-      goToLoginPage();
-      return;
-    }
-    await syncSession(session);
+  supabase.auth.onAuthStateChange((_event, nextSession) => {
+    window.setTimeout(() => {
+      if (nextSession && isLoginPage) {
+        location.replace(getPostLoginPage());
+        return;
+      }
+      if (!nextSession && !isLoginPage) {
+        goToLoginPage();
+        return;
+      }
+      void syncSession(nextSession).catch(() => {});
+    }, 0);
   });
-}
-
-boot();
+}boot();
