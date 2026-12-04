@@ -149,3 +149,89 @@
   .meta-desc-field{grid-column:span 1}
   .auth-chip small{display:none}
 }
+
+
+/* Mobile usability pass: shared across all NUAM pages */
+@media (max-width: 650px) {
+  html { scroll-padding-top: 68px; }
+  body { overflow-x: hidden; }
+  .site-header { padding: 0 4vw; gap: 8px; }
+  .brand { gap: 8px; font-size: 19px; }
+  .brand-mark { transform: scale(.88); transform-origin: left center; width: 24px; }
+  .menu-toggle { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+  .header-actions { gap: 7px; }
+  .header-cta { display: none !important; }
+  .header-auth-btn { padding: 8px 10px; font-size: 11px; }
+  .auth-chip { gap: 5px; padding: 4px 6px; }
+  .auth-chip strong { max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+  .auth-chip-btn { padding: 5px 7px; font-size: 10px; }
+  .main-nav { top: 68px; max-height: calc(100dvh - 68px); overflow-y: auto; padding: 12px 5vw 18px; gap: 0; box-shadow: 0 12px 24px #0005; }
+  .main-nav a { width: 100%; padding: 13px 0; border-bottom: 1px solid #303136; font-size: 15px; }
+  .main-nav a[aria-current="page"] { padding-bottom: 13px; }
+  .hero { height: min(760px, calc(100svh - 68px)); min-height: 580px; }
+  .hero-content { top: 46%; }
+  .hero-copy { font-size: 15px; }
+  .hero-actions { align-items: stretch; }
+  .hero-actions .button { justify-content: space-between; min-height: 48px; }
+  .hero-status { bottom: 20px; min-width: 0; }
+  .quick-links, .dashboard-section, .upload-section, .audit-section, .team-section, .flow-section, .rules-section,
+  .home-benefits, .home-regulations, .contact-page { padding: 58px 5vw; }
+  .section-heading { margin-bottom: 32px; }
+  .section-heading h2, .contact-page h2 span { font-size: clamp(32px, 9vw, 40px); }
+  .section-heading .lead, .split-heading > p { font-size: 15px; }
+  .section-intro.compact { margin-bottom: 26px; }
+  .quick-grid { gap: 8px; }
+  .quick-grid a { padding: 17px; gap: 15px; }
+  .dashboard-shell { min-width: 0; }
+  .side-panel { padding: 20px 16px; }
+  .table-tools { min-height: 72px; height: auto; gap: 10px; padding: 14px; align-items: flex-start; }
+  .table-tools strong { font-size: 15px; }
+  .tag { text-align: right; font-size: 10px; }
+  .factor-grid { grid-template-columns: 1fr; max-height: none; }
+  .factor { padding: 13px 15px; }
+  .record-meta-fields { padding: 14px; }
+  .mantenedor-toolbar { padding: 14px; align-items: stretch; }
+  .toolbar-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .toolbar-filters label, .toolbar-filters select, .toolbar-filters input { min-width: 0; width: 100%; }
+  .toolbar-new-btn { width: 100%; }
+  .record-selector-strip { grid-template-columns: 1fr; }
+  .upload-card, .staging-card { padding: 22px 16px; min-width: 0; }
+  .upload-card h3 { font-size: 24px; }
+  .fake-drop { padding: 18px 12px; min-height: 180px; }
+  .drop-actions { width: 100%; }
+  .drop-actions button { flex: 1 1 100%; min-height: 44px; }
+  .history-panel { padding: 18px 14px; }
+  .history-row { align-items: flex-start; flex-direction: column; }
+  .audit-toolbar, .audit-toolbar-right { align-items: stretch; width: 100%; }
+  .audit-toolbar select, .audit-toolbar-right > * { width: 100%; }
+  .audit-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .audit-row { min-width: 700px; padding: 15px; }
+  .audit-jsonb-drawer { margin: 0 10px 12px; max-width: calc(100vw - 10vw); font-size: 10px; }
+  .team-grid article { padding: 25px; min-height: 240px; }
+  .flow-diagram { gap: 10px; }
+  .flow-diagram article { min-height: 220px; padding: 20px; }
+  .rules-grid a, .benefit-grid article, .contact-grid article { padding: 23px; }
+  .home-banner { padding: 55px 5vw; gap: 18px; }
+  .home-banner .button { width: 100%; }
+  .breadcrumb { padding: 18px 5vw; overflow-wrap: anywhere; }
+  .nuam-modal-backdrop { padding: 10px; align-items: end; }
+  .nuam-modal { max-height: 90dvh; overflow-y: auto; padding: 22px 18px; border-radius: 12px 12px 6px 6px; }
+  .demo-login-grid { grid-template-columns: 1fr; }
+  .auth-form-actions > * { flex: 1 1 100%; min-height: 44px; }
+  .toast-stack { left: 4vw; right: 4vw; bottom: 12px; max-width: none; }
+  .toast-item { font-size: 12px; }
+  .footer-top { gap: 25px; }
+  .footer-bottom { padding-bottom: 8px; }
+  button, input, select, a.button { touch-action: manipulation; }
+}
+@media (max-width: 380px) {
+  .site-header { gap: 5px; }
+  .brand { font-size: 17px; }
+  .brand-mark { transform: scale(.78); width: 21px; }
+  .menu-toggle { padding: 7px 8px; }
+  .header-auth-btn { padding: 7px 8px; font-size: 10px; }
+  .auth-chip { border-radius: 8px; }
+  .auth-chip strong { max-width: 65px; }
+  .toolbar-filters { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 39px; }
+}
