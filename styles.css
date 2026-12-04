@@ -151,7 +151,7 @@
 }
 
 
-/* Mobile usability pass: shared across all NUAM pages */
+
 @media (max-width: 650px) {
   html { scroll-padding-top: 68px; }
   body { overflow-x: hidden; }
@@ -237,7 +237,7 @@
 }
 
 
-/* File picker stays natively activatable on mobile Safari and Android browsers. */
+
 .file-picker-input {
   position: absolute;
   width: 1px;
@@ -381,7 +381,7 @@ html[data-theme="dark"] .auth-divider span {
 }
 
 
-/* Long uploaded filenames and record labels stay within their cards. */
+
 .file-row { grid-template-columns: auto minmax(0, 1fr) auto; }
 .file-row > div,
 .history-row > div,
