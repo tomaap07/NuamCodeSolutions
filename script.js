@@ -1202,15 +1202,15 @@ async function boot() {
 
   const isLoginPage = document.body.dataset.loginPage === "true";
   const { data } = await supabase.auth.getSession();
-  if (data.session && isLoginPage) {
-    location.replace(getPostLoginPage());
-    return;
-  }
   if (!data.session && !isLoginPage) {
     goToLoginPage();
     return;
   }
-
+  document.documentElement.dataset.authReady = "true";
+  if (data.session && isLoginPage) {
+    location.replace(getPostLoginPage());
+    return;
+  }
   await syncSession(data.session);
   if (isLoginPage) openAuthModal();
 

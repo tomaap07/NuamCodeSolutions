@@ -481,3 +481,23 @@ html[data-theme="dark"] .auth-standalone .nuam-modal { box-shadow: 0 24px 70px #
   .login-footer { width: 90vw; }
   .auth-standalone .nuam-modal { max-height: none; padding: 22px 18px; }
 }
+
+html:not([data-auth-ready])::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--paper);
+}
+html:not([data-auth-ready])::after {
+  content: "nuamcode";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font: 800 28px var(--display);
+  letter-spacing: -.05em;
+}
+html:not([data-auth-ready])::after { text-shadow: 0 1px 0 transparent; }
