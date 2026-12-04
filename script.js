@@ -114,26 +114,26 @@ function ensureAuthModal() {
     <div class="nuam-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
       <div class="nuam-modal-head">
         <div>
-          <p class="eyebrow" style="margin-bottom:4px">Autenticación Multi-Tenant (RLS)</p>
-          <h3 id="auth-modal-title">Acceso Corredoras NUAM</h3>
+          <p class="eyebrow auth-kicker">Acceso seguro · Multi-tenant</p>
+          <h3 id="auth-modal-title">Bienvenido a Nuam</h3>
         </div>
         <button type="button" class="nuam-modal-close" aria-label="Cerrar">×</button>
       </div>
       <p class="nuam-modal-desc">
-        Inicia sesión con una corredora demo para probar el aislamiento <strong>Row-Level Security (RLS)</strong>,
-        la vista <strong>Priority-Merge</strong> (Prueba de No Impacto) y el registro inalterable <strong>Log WORM</strong>.
+        Selecciona una cuenta para entrar con un toque o inicia sesión con tus credenciales.
       </p>
       <div class="demo-login-grid">
         ${DEMO_ACCOUNTS.map(
           (acc) => `
-          <button type="button" class="demo-tenant-btn" data-demo-email="${esc(acc.email)}">
+          <button type="button" class="demo-tenant-btn" data-demo-email="${esc(acc.email)}" aria-label="Entrar con ${esc(acc.codigo)}: ${esc(acc.nombre)}">
             <span class="tenant-badge">${esc(acc.codigo)}</span>
             <strong>${esc(acc.nombre)}</strong>
             <small>${esc(acc.operador)}</small>
+            <span class="tenant-login-cta">Acceso rápido <span aria-hidden="true">↗</span></span>
           </button>`
         ).join("")}
       </div>
-      <div class="auth-divider"><span>o ingresa con correo y contraseña</span></div>
+      <div class="auth-divider"><span>o usa tus credenciales</span></div>
       <form id="nuam-auth-form" class="nuam-auth-form">
         <label>Correo electrónico
           <input type="email" name="email" required placeholder="operador@corredora.cl" autocomplete="email">
@@ -159,18 +159,21 @@ function ensureAuthModal() {
     if (ev.target === modal) close();
   });
 
-  modal.querySelectorAll("[data-demo-email]").forEach((btn) => {
+  const demoButtons = [...modal.querySelectorAll("[data-demo-email]")];
+  demoButtons.forEach((btn) => {
     btn.addEventListener("click", async () => {
       const acc = DEMO_ACCOUNTS.find((a) => a.email === btn.dataset.demoEmail);
       if (!acc) return;
       const fb = modal.querySelector("#auth-feedback");
+      demoButtons.forEach((button) => { button.disabled = true; });
       fb.textContent = `Conectando con ${acc.codigo}...`;
       const { error } = await supabase.auth.signInWithPassword({
         email: acc.email,
         password: acc.password,
       });
       if (error) {
-        fb.textContent = `Error: ${error.message}`;
+        fb.textContent = `No se pudo iniciar sesión: ${error.message}`;
+        demoButtons.forEach((button) => { button.disabled = false; });
         return;
       }
       fb.textContent = "";
@@ -224,7 +227,9 @@ function ensureAuthModal() {
 }
 
 function openAuthModal() {
-  ensureAuthModal().hidden = false;
+  const modal = ensureAuthModal();
+  modal.hidden = false;
+  return modal;
 }
 
 function renderAuthSlot() {
@@ -1166,7 +1171,9 @@ async function boot() {
   initCargaMasivaPage();
   initAuditoriaPage();
 
+  openAuthModal();
   const { data } = await supabase.auth.getSession();
+  if (data.session) ensureAuthModal().hidden = true;
   await syncSession(data.session);
 
   supabase.auth.onAuthStateChange(async (_event, session) => {
