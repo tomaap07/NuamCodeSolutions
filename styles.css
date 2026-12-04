@@ -353,3 +353,15 @@ html[data-theme="dark"] .theme-icon-moon { display: block; }
 @media (max-width: 650px) {
   .theme-toggle { width: 36px; height: 36px; flex-basis: 36px; }
 }
+
+html[data-theme="dark"] .nuam-auth-form label,
+html[data-theme="dark"] .side-panel dt,
+html[data-theme="dark"] .demo-note {
+  color: #c1c8d2;
+}
+html[data-theme="dark"] .button-outline-dark:hover {
+  color: #161a20;
+  background: #e3e5e8;
+  border-color: #c5cad2;
+}
+html[data-theme="dark"] .nuam-modal .eyebrow { color: #ff8589; }
