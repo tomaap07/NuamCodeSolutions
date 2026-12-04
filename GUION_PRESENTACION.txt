@@ -1,0 +1,478 @@
+﻿================================================================================
+GUION DE EXPOSICION - EVALUACION SUMATIVA 2
+"Mantenedor de Calificaciones Tributarias - NUAM"
+Ingenieria en Informatica | Docente: Macarena Alejandra Angulo Olguin
+================================================================================
+
+DURACION OBJETIVO: 12 minutos 05 segundos (rango permitido: 10 a 13 min)
+Van 55 segundos de margen. Si hablan mas lento, llegan igual bajo 13:00.
+Si van muy rapido, agreguen el "DATO DEL PDF" opcional de la diapositiva 2,
+un ejemplo propio por bloque y listo. Si van atrasados, salten los "DATO DEL
+PDF" y mantengan el texto normal.
+
+REPARTO GENERAL (3 integrantes, ~4 minutos cada uno)
+  Benjamín Leiva    -> Diapositivas 1 a 7    -> 0:00 a 3:50
+  Christopher Toloza-> Diapositivas 8 a 14   -> 3:50 a 7:30
+  Tomás Palma       -> Diapositivas 15 a 22  -> 7:30 a 12:05 + cierre
+
+COMO USAR ESTE GUION
+  - "TEXTO" es lo que se dice. No es para memorizar palabra por palabra: es la
+    idea completa para decirlo con sus propias palabras.
+  - "APOYO" es lo que se hace o se muestra con el puntero.
+  - "PUENTE" es la frase de cambio de expositor: quien termina la dice y le
+    pasa la palabra al siguiente.
+  - El que expone cambia sus propias diapositivas. El siguiente ya debe estar
+    de pie y con el cambio de slide listo.
+
+================================================================================
+BLOQUE 1 - BENJAMÍN LEIVA (0:00 - 3:50)
+Diapositivas 1 a 7: contexto, ideas, decisión, solución, metodología y carta Gantt
+================================================================================
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 1 | Portada | 0:00 - 0:25
+--------------------------------------------------------------------------------
+TEXTO:
+"Buenos días, profesora y compañeros. Somos Benjamín Leiva, Christopher Toloza
+y Tomás Palma, y hoy presentamos la Evaluación Sumativa 2 de Ingeniería en
+Informática: el Mantenedor de Calificaciones Tributarias para NUAM. En los
+próximos doce minutos les vamos a mostrar el problema, cómo lo abordamos, la
+arquitectura y cómo la validamos."
+
+APOYO:
+  Presentarse mirando al curso, no a la pantalla. Señalar los tres nombres en
+  la portada y esperar dos segundos antes de avanzar.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 2 | Desafío del proyecto | 0:25 - 1:05
+--------------------------------------------------------------------------------
+TEXTO:
+"Partamos por el desafío. NUAM necesita automatizar un proceso tributario
+crítico: convertir las declaraciones juradas 1948 y 1922 a 29 factores
+tributarios, con ocho decimales de precisión, y sin impactar la información
+central de la Bolsa. De ahí salen los tres controles que ordenan todo el
+proyecto: precisión matemática, aislamiento por corredor y trazabilidad. Y hay
+una regla que no se negocia: la suma de los factores F8 a F16 tiene que ser
+menor o igual a 1,00000000. El objetivo general, entonces, es diseñar un
+mantenedor seguro que cargue, calcule, valide y audite declaraciones por
+corredor."
+
+APOYO:
+  Marcar con el puntero el número 29, el 3 y el 1 de la diapositiva. Son los
+  tres datos que el curso debe retener.
+
+DATO DEL PDF (solo si van bien de tiempo, 10 segundos):
+"Y para que se dimensionen: hoy ese proceso de captura es manual, con
+certificados en PDF que llegan sin formato ni orden uniforme."
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 3 | Brainstorming: cinco alternativas | 1:05 - 1:40
+--------------------------------------------------------------------------------
+TEXTO:
+"Con ese problema hicimos una lluvia de ideas con cinco alternativas, mirando
+cuatro frentes: ingesta, rendimiento, gobernanza y experiencia del operador.
+La S1 es un PDF asistido, con OCR y mapeador visual. La S2 es aislamiento por
+corredor, con Row-Level Security y Priority-Merge. La S3 es cálculo y carga
+masiva, con pipeline y BigDecimal. La S4 son datos históricos, con
+particionado anual y almacenamiento WORM. Y la S5 es una interfaz preventiva,
+con semáforo y borrador."
+
+APOYO:
+  Nombrar cada tarjeta de izquierda a derecha. No leer las descripciones: ya
+  están en pantalla, basta con señalarlas.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 4 | Matriz de priorización | 1:40 - 2:05
+--------------------------------------------------------------------------------
+TEXTO:
+"Para decidir usamos una matriz de 20 puntos, que pondera impacto, urgencia,
+factibilidad y tiempo o esfuerzo. La S1 y la S5 quedaron en 10 puntos; la S2 y
+la S3 en 18, y la S4 en 17. Por eso seleccionamos S2, S3 y S4: son las que
+concentran las prioridades inmediatas y además aseguran el soporte histórico."
+
+APOYO:
+  Mostrar el orden de los puntajes: 10 - 18 - 18 - 17 - 10. Hacer una pausa
+  breve antes de decir cuáles quedaron seleccionadas.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 5 | Solución integrada seleccionada | 2:05 - 2:40
+--------------------------------------------------------------------------------
+TEXTO:
+"Y algo importante: no son tres sistemas separados, son tres líneas de una
+misma solución. La S2 nos permite aislar: cada operador ve solo sus datos y
+nunca altera el núcleo bursátil. La S3 nos permite convertir: carga CSV
+asíncrona y BigDecimal para llevar los 29 factores a ocho decimales, con
+validación previa. Y la S4 nos permite conservar: particiones anuales y
+auditoría WORM, para consultas históricas rápidas y una trazabilidad
+inalterable. La prioridad de negocio se resume en una frase: precisión, no
+impacto y cumplimiento."
+
+APOYO:
+  Recorrer las tres columnas: AISLAR, CONVERTIR, CONSERVAR. Cerrar mirando al
+  curso en la frase final, no a la pantalla.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 6 | Metodología: Scrum + Kanban | 2:40 - 3:20
+--------------------------------------------------------------------------------
+TEXTO:
+"Para gestionar el proyecto usamos Scrum con Kanban. El ciclo es planificar
+con el backlog priorizado, construir en sprints de una a tres semanas, validar
+con pruebas y revisión, y mejorar con la retroalimentación. Kanban nos ayuda a
+visualizar tareas, limitar el trabajo en curso y detectar bloqueos a tiempo. Y
+para las causas raíz usamos Ishikawa y los cinco porqués."
+
+DATO DEL PDF (15 segundos):
+"El análisis mostró que la contaminación de datos no era un error puntual,
+sino la suma de falta de separación de entornos, controles débiles y presión
+operativa por entregar rápido."
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 7 | Carta Gantt: 10 semanas, 5 sprints | 3:20 - 3:50
+--------------------------------------------------------------------------------
+TEXTO:
+"El cronograma son diez semanas y cinco sprints. El Sprint 1 cubre análisis,
+historias de usuario y mockups. El Sprint 2, el motor y la precisión de los 29
+factores. El Sprint 3, RLS, merge y carga CSV. El Sprint 4, WORM, integración
+y QA. Y el Sprint 5, capacitación y cierre. Los hitos son tres: historias y UX
+aprobadas, los 29 factores validados, y la entrega con capacitación."
+
+APOYO:
+  Recorrer la barra de sprints con el dedo o el puntero, de izquierda a
+  derecha, y terminar en los tres hitos.
+
+PUENTE (lo dice Benjamín, mirando a Christopher):
+"Con eso claro, Christopher les va a contar cómo se organiza el equipo, cuánto
+cuesta y cómo se ve la arquitectura."
+
+================================================================================
+BLOQUE 2 - CHRISTOPHER TOLOZA (3:50 - 7:30)
+Diapositivas 8 a 14: recursos, riesgos, modelo 4+1 y diagramas UML
+================================================================================
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 8 | Recursos del proyecto | 3:50 - 4:30
+--------------------------------------------------------------------------------
+TEXTO:
+"Gracias, Benjamín. Para ejecutar esto en diez semanas armamos un equipo
+interdisciplinario: en gestión, Product Owner, calidad y Scrum Master; en
+desarrollo, un arquitecto, dos backend en Java y un frontend en Angular; y en
+aseguramiento, seguridad y QA con pruebas BDD. El presupuesto planificado es
+de 70 mil dólares: 45 mil de equipo, 8.500 de infraestructura, 4.000 de
+licencias y 6.500 de auditoría."
+
+DATO DEL PDF (10 segundos):
+"El detalle original sumaba 64 mil, por eso dejamos explícita una reserva de 6
+mil dólares: así el total queda cuadrado y sin sorpresas."
+
+APOYO:
+  Señalar la columna de recursos humanos y después bajar por las cuatro
+  barras del presupuesto. No leer cada cargo.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 9 | Riesgos y medidas de mitigación | 4:30 - 5:00
+--------------------------------------------------------------------------------
+TEXTO:
+"Los riesgos los abordamos desde el diseño, no al final. Uno: contaminación
+entre corredores; lo controlamos con RLS, Priority-Merge y pruebas de no
+impacto. Dos: errores de cálculo; con BigDecimal, ocho decimales, staging y
+pruebas de límites. Tres: bloqueo por cargas masivas; con cola asíncrona,
+validación de archivos y escalado. Y cuatro: alteración de la auditoría; con
+registro WORM append-only y revisión de seguridad."
+
+APOYO:
+  Contar con los dedos 1, 2, 3, 4. Cada riesgo tiene su medida al lado: no hay
+  que inventar nada, solo emparejar.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 10 | Arquitectura bajo el modelo 4+1 | 5:00 - 5:25
+--------------------------------------------------------------------------------
+TEXTO:
+"La arquitectura la documentamos con el modelo 4+1: cinco vistas que se
+complementan. Casos de uso, para entender a los actores; lógica, con clases y
+datos; desarrollo, con componentes; procesos, con flujos y secuencia; y
+física, con topología y redes. Y la idea que resume todo: el sistema protege
+el núcleo de la Bolsa y a cada corredor al mismo tiempo."
+
+APOYO:
+  Ir nombrando cada recuadro de la diapositiva en el mismo orden en que se
+  dicen. Es la diapositiva "mapa" del bloque: si el curso se pierde, volver
+  acá.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 11 | Diagrama de clases | 5:25 - 5:55
+--------------------------------------------------------------------------------
+TEXTO:
+"En la vista lógica aparecen las entidades del modelo: usuarios, corredores,
+calificaciones, instrumentos y auditoría. Cada usuario pertenece a un corredor
+o, en el caso del administrador, a NUAM. Cada calificación se asocia a un
+corredor y a un año tributario, y guarda los factores como decimales de alta
+precisión. Y la auditoría cuelga de las calificaciones, así que cada cambio
+queda con usuario, fecha y diferencia."
+
+APOYO:
+  Seguir las relaciones del diagrama: Colección Corredores -> Usuarios ->
+  Calificaciones -> Auditoría. No detallarse en los nombres de campos.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 12 | Diagrama de secuencia | 5:55 - 6:45
+--------------------------------------------------------------------------------
+TEXTO:
+"Este es el flujo de validación y es la diapositiva más importante de mi
+parte. El operador carga el archivo DJ 1948 o 1922, ve la conversión en la
+grilla y pulsa 'Guardar y procesar'. El backend recibe el payload y el token
+JWT, extrae el ID del corredor y calcula la suma de F8 a F16 con BigDecimal a
+ocho decimales. Si la suma es menor o igual a uno, aplica el filtro de tenant,
+inserta en calificaciones y registra el éxito en auditoría. Si no, inserta el
+rechazo en auditoría, bloquea la interfaz y muestra la alerta 'Regla F8 a F16
+incumplida'. Es decir: se registra siempre, pero se persiste solo lo válido."
+
+APOYO:
+  Recorrer los tres carriles: Operador, Backend, MongoDB. Detenerse en el
+  rombo de decisión "Suma <= 1" y mostrar las dos salidas, la verde y la roja.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 13 | Diagrama de comunicación | 6:45 - 7:05
+--------------------------------------------------------------------------------
+TEXTO:
+"La vista de comunicación muestra el mismo recorrido, pero como mensajes entre
+objetos: el operador carga en la vista DJ, la API valida el JWT, el motor de
+factores calcula, la persistencia guarda, la bitácora WORM audita y vuelve la
+respuesta al operador. Seis pasos, un solo flujo."
+
+APOYO:
+  Seguir la numeración 1 a 6 de la imagen. Es rápido: no hay que explicar cada
+  flecha, solo el orden.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 14 | Diagrama de componentes | 7:05 - 7:30
+--------------------------------------------------------------------------------
+TEXTO:
+"Y la vista de componentes baja esto a tecnología. En el frontend, Angular con
+módulo de carga, grilla de factores e interceptor JWT. En el backend, Spring
+Boot con API Gateway, servicio de validación de los 29 factores, controlador
+de tenant y capa de persistencia. Y abajo, el almacenamiento, con colecciones
+transaccionales y de auditoría."
+
+APOYO:
+  Señalar los tres bloques: Frontend (Angular) arriba, Backend (Spring Boot)
+  al medio y el cluster de base de datos abajo.
+
+PUENTE (lo dice Christopher, mirando a Tomás):
+"Hasta acá el diseño. Tomás ahora les muestra los procesos, la topología, las
+interfaces y cómo lo probamos."
+
+================================================================================
+BLOQUE 3 - TOMÁS PALMA (7:30 - 12:05)
+Diapositivas 15 a 22: BPMN, topología, casos de uso, UI, datos, seguridad y pruebas
+================================================================================
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 15 | Diagrama BPMN: proceso de validación | 7:30 - 8:00
+--------------------------------------------------------------------------------
+TEXTO:
+"Gracias, Christopher. El BPMN resume el proceso de negocio: se inicia, se
+carga la DJ, se convierten los 29 factores y se evalúa si la suma es menor o
+igual a uno. Si es así, se guarda y se audita. Si no, se rechaza y se alerta.
+La nota al pie es clave: siempre se registra el intento y el resultado, pero
+solo se persisten los factores válidos."
+
+APOYO:
+  Seguir el flujo de izquierda a derecha y detenerse en el rombo. Mostrar que
+  las dos ramas terminan en "Fin", pero solo una guarda.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 16 | Diagrama de topología | 8:00 - 8:35
+--------------------------------------------------------------------------------
+TEXTO:
+"La topología separa capas por seguridad. El corredor entra desde su navegador
+por HTTPS con TLS 1.3; pasa por la DMZ, donde están el balanceador y el WAF;
+de ahí, por HTTP interno, a la red privada de aplicación, con el contenedor
+Spring Boot en Docker o Kubernetes; y desde ahí, por una URI mongodb+srv, a la
+red privada de datos, con un replica set de MongoDB y cifrado en reposo. Nadie
+llega directo a la base de datos."
+
+APOYO:
+  Recorrer el camino completo: estación de trabajo -> DMZ -> aplicación ->
+  datos. Es el recorrido de una petición real.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 17 | Diagrama de casos de uso | 8:35 - 9:00
+--------------------------------------------------------------------------------
+TEXTO:
+"Los casos de uso UML muestran tres actores: operador del corredor,
+administrador del corredor y administrador de la Bolsa. Y cuatro casos
+principales: cargar el archivo DJ, consultar calificaciones propias, gestionar
+accesos del equipo y auditar modificaciones globales. Cargar la DJ incluye
+siempre validar la regla de los 29 factores."
+
+APOYO:
+  Señalar los tres monitos (actores) y luego el "include" que va desde cargar
+  la DJ hasta validar la regla.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 18 | Casos de uso según perfil | 9:00 - 9:30
+--------------------------------------------------------------------------------
+TEXTO:
+"Y los permisos son distintos por perfil. El administrador de NUAM solo
+consulta el estado global y exporta auditoría; además, ve los factores en modo
+lectura. El administrador de corredor gestiona operadores y consulta las
+cargas de su propio equipo. Y el operador carga o edita su DJ y valida los 29
+factores. La regla es simple: cada corredor consulta solo su propio tenant."
+
+APOYO:
+  Ir columna por columna: Admin NUAM, Admin corredor, Operador. Cerrar con la
+  frase de la franja inferior de la diapositiva.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 19 | Interfaces y navegación (wireframe) | 9:30 - 10:00
+--------------------------------------------------------------------------------
+TEXTO:
+"El wireframe es un prototipo offline, sin conexión al backend, y eso es a
+propósito: primero validamos la experiencia. Tiene login, un dashboard con
+resumen anual y DJ cargadas y pendientes, y la pantalla de declaraciones, que
+es donde ocurre todo: importar CSV o JSON, revisar factor por factor con su
+estado y pulsar 'Validar y guardar'. Auditoría y administración aparecen solo
+según el rol."
+
+APOYO:
+  Mostrar las tres maquetas en orden: login, dashboard, declaraciones. Si
+  tienen el prototipo web a mano, ofrecer mostrarlo solo si el tiempo alcanza.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 20 | Diseño de base de datos NoSQL | 10:00 - 10:35
+--------------------------------------------------------------------------------
+TEXTO:
+"En datos hay una decisión abierta. La propuesta documental en MongoDB tiene
+cuatro colecciones: documentos de la DJ con el archivo original y metadatos,
+calificaciones con los factores en Decimal128 y su tenant, auditoría con
+usuario, acción, fecha y cambios, y el catálogo de instrumentos con
+nemotécnico y emisor."
+
+DATO DEL PDF (10 segundos):
+"El informe también evalúa la alternativa relacional: un MER con PostgreSQL,
+Row-Level Security y tablas particionadas por año."
+
+TEXTO (cierre de la slide):
+"Las dos propuestas están en los adjuntos y el diseño queda a definir."
+
+APOYO:
+  No afirmar que MongoDB ya está decidido: la diapositiva dice "DISEÑO A
+  DEFINIR". Decirlo con esa misma honestidad.
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 21 | Programación segura: controles por capas | 10:35 - 11:10
+--------------------------------------------------------------------------------
+TEXTO:
+"Seguridad no depende de una sola medida: son cuatro capas. Identidad, con JWT
+y roles, y contraseñas con Argon2 o bcrypt. Aislamiento, con RLS y autorización
+obligatoria por tenant. Entradas, con validación de CSV y JSON y controles
+OWASP contra SQLi y XSS. Y datos, con TLS 1.3, cifrado en reposo y auditoría
+WORM."
+
+DATO DEL PDF (10 segundos):
+"Todo alineado con OWASP ASVS y Top 10, y con las leyes chilenas 21.719 y
+21.459."
+
+--------------------------------------------------------------------------------
+DIAPOSITIVA 22 | Plan de pruebas y criterios de aceptación | 11:10 - 11:50
+--------------------------------------------------------------------------------
+TEXTO:
+"Finalmente, el plan de pruebas. La unitaria y funcional usa un caso límite: si
+F8 a F16 suma 1,08112345, debe salir alerta roja y el guardado se bloquea.
+Integración: una DJ válida con token y corredor debe guardar en el año correcto
+y auditar. Seguridad: token inválido, tenant ajeno o XSS se rechazan y no se
+exponen datos. Rendimiento: menos de dos segundos por carga. Y usabilidad:
+llegar a la carga en tres clics o menos. El éxito es la suma de tres cosas:
+cálculo correcto, aislamiento comprobado y evidencia de auditoría."
+
+APOYO:
+  Recorrer la tabla de arriba hacia abajo. Terminar la frase de éxito mirando
+  al curso, no a la pantalla.
+
+--------------------------------------------------------------------------------
+CIERRE | 11:50 - 12:05
+--------------------------------------------------------------------------------
+TEXTO (lo dice Tomás):
+"Con eso cerramos: un mantenedor que convierte, valida y audita sin tocar el
+núcleo de la Bolsa. Muchas gracias. Quedamos atentos a sus preguntas."
+
+APOYO:
+  Los tres de pie, mirando al curso. Benjamín da un paso al frente para
+  recibir las preguntas.
+
+================================================================================
+REPARTO RÁPIDO (para pegar en el celular o tener a mano)
+================================================================================
+BENJAMÍN   1 Portada | 2 Desafío | 3 Brainstorming | 4 Matriz | 5 Solución
+           integrada | 6 Metodología | 7 Gantt
+           Idea que debe quedar: "29 factores, 8 decimales, F8-F16 <= 1 y cero
+           impacto al núcleo".
+
+CHRISTOPHER 8 Recursos | 9 Riesgos | 10 Modelo 4+1 | 11 Clases | 12 Secuencia
+           | 13 Comunicación | 14 Componentes
+           Idea que debe quedar: "se registra siempre, se persiste solo lo
+           válido".
+
+TOMÁS      15 BPMN | 16 Topología | 17 Casos de uso UML | 18 Permisos | 19
+           Wireframe | 20 NoSQL | 21 Seguridad | 22 Pruebas
+           Idea que debe quedar: "cálculo correcto, aislamiento comprobado y
+           evidencia de auditoría".
+
+================================================================================
+CONTROL DE TIEMPO
+================================================================================
+  0:00  Portada
+  1:40  Matriz de priorización
+  3:50  Cambio a Christopher (recursos)
+  5:55  Diagrama de secuencia (la slide clave del bloque 2)
+  7:30  Cambio a Tomás (BPMN)
+  9:30  Wireframe (mitad del bloque 3)
+ 11:50  Plan de pruebas (última slide de contenido)
+ 12:05  Cierre
+
+Si a las 5:55 todavía están en la diapositiva 10, están atrasados: salten el
+"DATO DEL PDF" de la 8 y acorten la 11 y la 13.
+Si a las 9:30 están en la 18, salten la 19.
+Nunca recorten la 12, la 21 ni la 22: son las que se evalúan.
+
+================================================================================
+POSIBLES PREGUNTAS Y RESPUESTAS CORTAS
+================================================================================
+1. ¿Por qué no empezaron con OCR desde el PDF?
+   Porque la S1 obtuvo 10 de 20: el OCR es frágil con PDFs heterogéneos y no
+   resuelve el problema de fondo, que es el cálculo y el aislamiento.
+
+2. ¿Qué pasa si dos corredores cargan a la vez?
+   No se pisan: cada carga corre en cola asíncrona y todo queda filtrado por
+   el ID de corredor (tenant). No hay escritura sobre el núcleo central.
+
+3. ¿Por qué MongoDB y no una base relacional?
+   Es una decisión abierta. La propuesta documental facilita archivos y
+   auditoría; la alternativa relacional con PostgreSQL y RLS da reglas más
+   estrictas. Ambas están en los adjuntos para comparar.
+
+4. ¿Cómo garantizan los ocho decimales?
+   Con BigDecimal en el backend, nunca con punto flotante, y con validación
+   previa en staging. El caso límite 1,08112345 está en el plan de pruebas.
+
+5. ¿Qué pasa si falla la validación F8-F16?
+   Se bloquea el guardado, se muestra la alerta y el intento queda registrado
+   en auditoría. Se registra siempre, pero solo se persiste lo válido.
+
+6. ¿Cómo protegen los datos de cada corredor?
+   Con RLS y autorización obligatoria por tenant, más JWT con roles. Un
+   corredor nunca ve datos de otro, y el admin de NUAM solo lee.
+
+================================================================================
+NOTAS FINALES
+================================================================================
+- Ensayen una vez con cronómetro. Si el total pasa de 13:00, el recorte más
+  limpio son los "DATO DEL PDF" y la diapositiva 13.
+- No lean la diapositiva: el curso ya sabe leer. Díganlo con sus palabras y
+  apunten a la pantalla.
+- La frase que debe quedar en la memoria del curso es la regla: la suma de F8 a
+  F16 no puede superar 1,00000000.
+- Prioridad de contenido: el PPT manda. El PDF solo aporta el detalle de
+  entrevistas, presupuesto y leyes; si hay contradicción, gana lo que está en
+  la diapositiva.
+================================================================================
