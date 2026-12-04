@@ -460,7 +460,7 @@ html[data-theme="dark"] .auth-divider span {
 .login-header { position: relative; height: 76px; padding: 0 6vw; display: flex; align-items: center; justify-content: space-between; background: transparent; color: var(--ink); border: 0; }
 .login-header .header-actions { margin-left: auto; }
 body[data-login-page="true"] .auth-slot { display: none; }
-.login-main { width: min(1120px, 90vw); min-height: calc(100vh - 132px); margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 8vw, 100px); align-items: center; padding: 48px 0; }
+.login-main { width: min(1120px, 90vw); min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 8vw, 100px); align-items: center; padding: 24px 0; }
 .login-copy h1 { margin: 0; font: 800 clamp(38px, 5.4vw, 64px)/1.02 var(--display); letter-spacing: -.055em; }
 .login-copy h1 span { color: var(--red); }
 .login-copy > p:not(.eyebrow) { max-width: 420px; color: var(--muted); font-size: 16px; line-height: 1.7; margin: 22px 0; }
@@ -470,7 +470,7 @@ body[data-login-page="true"] .auth-slot { display: none; }
 .auth-standalone { position: static; inset: auto; z-index: auto; display: block; padding: 0; background: transparent; backdrop-filter: none; }
 .auth-standalone .nuam-modal { width: 100%; max-width: 620px; max-height: none; overflow: visible; box-shadow: 0 24px 70px #0002; }
 .auth-standalone .nuam-modal-close { display: none; }
-.login-footer { width: min(1120px, 90vw); margin: 0 auto; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.login-footer { display: none; }
 
 html[data-theme="dark"] .auth-standalone .nuam-modal { box-shadow: 0 24px 70px #0006; }
 @media (max-width: 780px) {
@@ -478,7 +478,6 @@ html[data-theme="dark"] .auth-standalone .nuam-modal { box-shadow: 0 24px 70px #
   .login-main { grid-template-columns: 1fr; gap: 20px; min-height: auto; padding: 32px 0 44px; }
   .login-copy h1 { font-size: clamp(34px, 9vw, 48px); }
   .login-copy > p:not(.eyebrow) { margin: 12px 0; font-size: 14px; }
-  .login-footer { width: 90vw; }
   .auth-standalone .nuam-modal { max-height: none; padding: 22px 18px; }
 }
 
