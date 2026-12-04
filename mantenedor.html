@@ -25,25 +25,98 @@
       <a href="equipo.html">Equipo</a>
       <a href="normativa.html">Normativa</a>
     </nav>
-    <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    <div class="header-actions">
+      <div class="auth-slot" id="auth-slot"></div>
+      <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    </div>
   </header>
 
   <main><div class="breadcrumb"><a href="index.html">Inicio</a> / Mantenedor tributario</div><section class="dashboard-section" id="mantenedor">
       <div class="section-heading split-heading">
         <div><p class="eyebrow">01 · Mantenedor</p><h2>Control preciso.<br><span>Decisiones claras.</span></h2></div>
-        <p>Vista demostrativa de una calificación tributaria con 29 factores, precisión a ocho decimales y estados visuales de revisión.</p>
+        <p>Mantenedor conectado a Supabase con vista dinámica <strong>Priority-Merge</strong>, aislamiento multi-tenant <strong>RLS</strong>, cálculo exacto a 8 decimales y Semáforo de Validación en vivo.</p>
       </div>
+
+      <div class="mantenedor-toolbar">
+        <div class="toolbar-filters">
+          <label>Ejercicio
+            <select id="filter-ejercicio">
+              <option value="">Todos</option>
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </label>
+          <label>Mercado
+            <select id="filter-mercado">
+              <option value="">Todos</option>
+              <option value="ACCIONES">Acciones</option>
+              <option value="CFI">CFI</option>
+              <option value="FONDOS_MUTUOS">Fondos Mutuos</option>
+            </select>
+          </label>
+          <label>Declaración
+            <select id="filter-declaracion">
+              <option value="">Todas</option>
+              <option value="DJ 1948">DJ 1948</option>
+              <option value="DJ 1922">DJ 1922</option>
+            </select>
+          </label>
+          <label>Instrumento
+            <input type="search" id="filter-search" placeholder="Ej: CHILE, SQM-B...">
+          </label>
+        </div>
+        <button type="button" class="button primary toolbar-new-btn" id="btn-new-calificacion">+ Nueva calificación</button>
+      </div>
+
+      <div class="record-selector-strip" id="record-selector-list" aria-label="Registros disponibles"></div>
+
       <div class="dashboard-shell">
         <aside class="side-panel">
           <div class="side-title">Resumen de carga</div>
-          <dl><div><dt>Declaración</dt><dd>DJ 1948</dd></div><div><dt>Ejercicio</dt><dd>2026</dd></div><div><dt>Corredor</dt><dd>CL-00381</dd></div><div><dt>Estado</dt><dd><span class="status review">En revisión</span></dd></div></dl>
-          <div class="sum-card"><span>Suma F8—F16</span><strong>0.98750000</strong><small>✓ Dentro del límite permitido</small></div>
-          <button class="demo-button" disabled>Procesar y guardar</button>
-          <p class="demo-note">Botón deshabilitado: demostración frontend.</p>
+          <dl>
+            <div><dt>Declaración</dt><dd id="meta-declaracion">DJ 1948</dd></div>
+            <div><dt>Ejercicio</dt><dd id="meta-ejercicio">2026</dd></div>
+            <div><dt>Mercado</dt><dd id="meta-mercado">ACCIONES</dd></div>
+            <div><dt>Instrumento</dt><dd id="meta-instrumento">CHILE</dd></div>
+            <div><dt>Corredor</dt><dd id="meta-corredor">Solo lectura</dd></div>
+            <div><dt>Origen</dt><dd><span class="status ready" id="meta-estado">Maestro NUAM</span></dd></div>
+          </dl>
+          <div class="sum-card sum-ok" id="sum-card">
+            <span>Suma F8—F19 (Tope ≤ 1.00000000)</span>
+            <strong id="sum-f8-f19">0.00000000</strong>
+            <small id="sum-f8-f19-msg">✓ Semáforo Verde: Σ F8–F19 ≤ 1.00000000</small>
+          </div>
+          <button type="button" class="demo-button primary-action" id="btn-save-calificacion" disabled>Procesar y guardar</button>
+          <button type="button" class="demo-button secondary-action" id="btn-revert-maestro" hidden>Revertir a Maestro NUAM</button>
+          <button type="button" class="demo-button test-block-btn" id="btn-test-bloqueo">Probar bloqueo backend (&gt; 1.0)</button>
+          <p class="demo-note" id="mantenedor-note">Conectado a Supabase PostgreSQL.</p>
         </aside>
         <div class="factor-area">
-          <div class="table-tools"><div><strong>Factores tributarios</strong><span>29 registros en vista</span></div><span class="tag">8 decimales</span></div>
-          <div class="factor-grid" id="factor-grid" aria-label="Tabla demostrativa de 29 factores"></div>
+          <div class="table-tools">
+            <div><strong>Factores tributarios</strong><span>29 factores editables · Rango crítico F08–F19 resaltado</span></div>
+            <span class="tag">NUMERIC(18,8) · Priority-Merge</span>
+          </div>
+          <div class="record-meta-fields" id="record-meta-fields">
+            <label>Ejercicio <input type="number" name="ejercicio" min="2000" max="2100" value="2026"></label>
+            <label>Mercado
+              <select name="mercado">
+                <option value="ACCIONES">ACCIONES</option>
+                <option value="CFI">CFI</option>
+                <option value="FONDOS_MUTUOS">FONDOS_MUTUOS</option>
+              </select>
+            </label>
+            <label>Instrumento <input type="text" name="instrumento" placeholder="Ej: CHILE"></label>
+            <label>Secuencia <input type="number" name="secuencia_evento" min="1" value="101"></label>
+            <label>Declaración
+              <select name="declaracion">
+                <option value="DJ 1948">DJ 1948</option>
+                <option value="DJ 1922">DJ 1922</option>
+              </select>
+            </label>
+            <label>Monto actualizado <input type="number" step="0.01" name="monto_actualizado" value="0.00"></label>
+            <label class="meta-desc-field">Descripción <input type="text" name="descripcion" placeholder="Glosa del evento tributario"></label>
+          </div>
+          <div class="factor-grid" id="factor-grid" aria-label="Tabla editable de 29 factores"></div>
         </div>
       </div>
     </section></main>
@@ -54,8 +127,8 @@
       <div><h3>Contacto oficial en Chile</h3><ul><li><a href="tel:+56223993000">+56 2 2399 3000</a></li><li><a href="mailto:sac.cl@nuamx.com">sac.cl@nuamx.com</a></li><li>La Bolsa 64, Santiago,<br>Región Metropolitana</li></ul></div>
       <div><h3>Enlaces oficiales</h3><ul><li><a href="https://www.nuamx.com/es/contactanos" target="_blank" rel="noopener">Contacto nuam ↗</a></li><li><a href="https://www.cmfchile.cl" target="_blank" rel="noopener">Comisión para el Mercado Financiero ↗</a></li><li><a href="normativa.html">Normativas del prototipo →</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Solo demostración frontend · Sin operaciones reales</span></div>
+    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Backend operativo en Supabase · RLS Multi-tenant + Log WORM</span></div>
   </footer>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

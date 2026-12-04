@@ -25,22 +25,48 @@
       <a href="equipo.html">Equipo</a>
       <a href="normativa.html">Normativa</a>
     </nav>
-    <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    <div class="header-actions">
+      <div class="auth-slot" id="auth-slot"></div>
+      <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    </div>
   </header>
 
   <main><div class="breadcrumb"><a href="index.html">Inicio</a> / Carga masiva</div><section class="upload-section" id="carga">
-      <div class="section-heading"><p class="eyebrow">02 · Carga masiva</p><h2>De archivos dispersos<br>a datos ordenados.</h2></div>
+      <div class="section-heading"><p class="eyebrow">02 · Carga masiva (Máximo 3 clics)</p><h2>De archivos dispersos<br>a datos ordenados.</h2></div>
       <div class="upload-layout">
         <div class="upload-card">
-          <div class="upload-icon">↑</div><h3>Área de pre-ingesta</h3><p>Espacio visual para archivos CSV o certificados PDF. No envía ni almacena información.</p>
-          <div class="fake-drop"><strong>Arrastra tus archivos aquí</strong><span>CSV o PDF · Máximo 25 MB</span><button disabled>Seleccionar archivo</button></div>
+          <div class="upload-icon">↑</div><h3>Clic 1 · Selección / Pre-ingesta</h3>
+          <p>Carga archivos CSV de calificaciones (DJ 1948/1922) o certificados PDF heterogéneos hacia staging NoSQL/JSONB y persistencia ACID en Supabase.</p>
+          <div class="fake-drop" id="drop-zone">
+            <strong>Arrastra tu archivo CSV o PDF aquí</strong>
+            <span>CSV o PDF · Máximo 25 MB</span>
+            <input type="file" id="csv-file-input" accept=".csv,.pdf" hidden>
+            <div class="drop-actions">
+              <button type="button" class="btn-upload-primary" id="btn-select-file">Seleccionar archivo</button>
+              <button type="button" class="btn-upload-ghost" id="btn-load-demo-preview">Cargar ejemplo en vivo</button>
+              <button type="button" class="btn-upload-ghost" id="btn-download-demo-csv">Descargar CSV ejemplo</button>
+            </div>
+          </div>
         </div>
-        <div class="staging-card">
-          <div class="staging-head"><span>Centro de validación</span><span class="status ready">Vista previa</span></div>
-          <div class="file-row"><span class="file-icon">CSV</span><div><strong>calificaciones_2026.csv</strong><small>2.4 MB · 1.284 registros</small></div><span class="check">✓</span></div>
-          <div class="checks"><p><i>✓</i> Estructura de columnas reconocida</p><p><i>✓</i> Formato decimal consistente</p><p><i>!</i> 12 filas requieren revisión visual</p></div>
-          <div class="progress-label"><span>Validación simulada</span><strong>84%</strong></div><div class="progress"><span></span></div>
+        <div class="staging-card" id="staging-card">
+          <div class="staging-head"><span>Clic 2 · Centro de validación y vista previa</span><span class="status review" id="staging-status-pill">En espera</span></div>
+          <div class="file-row"><span class="file-icon">CSV</span><div><strong id="staging-file-name">Sin archivo seleccionado</strong><small id="staging-file-meta">Selecciona un archivo o presiona "Cargar ejemplo en vivo"</small></div><span class="check">✓</span></div>
+          <div class="checks" id="staging-checks">
+            <p><i>•</i> Esperando archivo para validar estructura de columnas</p>
+            <p><i>•</i> Se verificará precisión a 8 decimales y tope Σ(F8..F19) ≤ 1.00000000</p>
+          </div>
+          <div class="progress-label"><span>Validación previa</span><strong id="staging-progress-label">0%</strong></div>
+          <div class="progress"><span id="staging-progress-bar" style="width:0%"></span></div>
+          <div class="csv-preview-table-wrap" id="csv-preview-table-wrap"></div>
+          <button type="button" class="btn-confirm-batch" id="btn-process-batch" disabled>Clic 3: Confirmar y persistir en Supabase</button>
         </div>
+      </div>
+
+      <div class="history-panel">
+        <div class="history-head">
+          <div><strong>Historial de lotes procesados (JSONB Staging)</strong><small>Aislado por corredora mediante Row-Level Security</small></div>
+        </div>
+        <div id="cargas-history-list" class="cargas-history-list"></div>
       </div>
     </section></main>
 
@@ -50,8 +76,8 @@
       <div><h3>Contacto oficial en Chile</h3><ul><li><a href="tel:+56223993000">+56 2 2399 3000</a></li><li><a href="mailto:sac.cl@nuamx.com">sac.cl@nuamx.com</a></li><li>La Bolsa 64, Santiago,<br>Región Metropolitana</li></ul></div>
       <div><h3>Enlaces oficiales</h3><ul><li><a href="https://www.nuamx.com/es/contactanos" target="_blank" rel="noopener">Contacto nuam ↗</a></li><li><a href="https://www.cmfchile.cl" target="_blank" rel="noopener">Comisión para el Mercado Financiero ↗</a></li><li><a href="normativa.html">Normativas del prototipo →</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Solo demostración frontend · Sin operaciones reales</span></div>
+    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Backend operativo en Supabase · RLS Multi-tenant + Log WORM</span></div>
   </footer>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

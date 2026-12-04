@@ -25,7 +25,10 @@
       <a href="equipo.html">Equipo</a>
       <a href="normativa.html">Normativa</a>
     </nav>
-    <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    <div class="header-actions">
+      <div class="auth-slot" id="auth-slot"></div>
+      <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    </div>
   </header>
 
   <main><section class="hero" id="inicio">
@@ -40,9 +43,9 @@
           <a class="button ghost" href="flujo.html">Ver flujo del sistema</a>
         </div>
       </div>
-      <aside class="hero-status" aria-label="Estado del prototipo">
+      <aside class="hero-status" aria-label="Estado del backend">
         <span class="pulse"></span>
-        <div><strong>Prototipo frontend</strong><small>Demostración visual · Sin backend</small></div>
+        <div><strong>Conectando Supabase...</strong><small>PostgreSQL RLS + Log WORM</small></div>
       </aside>
     </section><section class="quick-links" aria-label="Accesos directos">
       <div class="section-intro compact"><p class="eyebrow">Accesos directos</p><h2>Todo en un solo lugar.</h2></div>
@@ -69,8 +72,8 @@
       <div><h3>Contacto oficial en Chile</h3><ul><li><a href="tel:+56223993000">+56 2 2399 3000</a></li><li><a href="mailto:sac.cl@nuamx.com">sac.cl@nuamx.com</a></li><li>La Bolsa 64, Santiago,<br>Región Metropolitana</li></ul></div>
       <div><h3>Enlaces oficiales</h3><ul><li><a href="https://www.nuamx.com/es/contactanos" target="_blank" rel="noopener">Contacto nuam ↗</a></li><li><a href="https://www.cmfchile.cl" target="_blank" rel="noopener">Comisión para el Mercado Financiero ↗</a></li><li><a href="normativa.html">Normativas del prototipo →</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Solo demostración frontend · Sin operaciones reales</span></div>
+    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Backend operativo en Supabase · RLS Multi-tenant + Log WORM</span></div>
   </footer>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

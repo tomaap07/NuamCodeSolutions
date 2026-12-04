@@ -25,16 +25,39 @@
       <a href="equipo.html">Equipo</a>
       <a href="normativa.html">Normativa</a>
     </nav>
-    <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    <div class="header-actions">
+      <div class="auth-slot" id="auth-slot"></div>
+      <a class="header-cta" href="contacto.html">Contacto <span>↗</span></a>
+    </div>
   </header>
 
   <main><div class="breadcrumb"><a href="index.html">Inicio</a> / Auditoría</div><section class="audit-section" id="auditoria">
-      <div class="section-heading split-heading"><div><p class="eyebrow">03 · Auditoría</p><h2>Cada cambio deja<br><span>una huella.</span></h2></div><p>Registro visual append-only para facilitar trazabilidad, revisión y cumplimiento. Los datos mostrados son ficticios.</p></div>
-      <div class="audit-table" role="table" aria-label="Registros de auditoría de ejemplo">
-        <div class="audit-row audit-head" role="row"><span>Evento</span><span>Usuario</span><span>Fecha y hora</span><span>Canal</span><span>Estado</span></div>
-        <div class="audit-row" role="row"><span><b>ACT-2048</b><small>Actualización de factores</small></span><span>OP-018</span><span>05 nov 2026 · 14:32</span><span>Ingreso manual</span><span class="status done">Registrado</span></div>
-        <div class="audit-row" role="row"><span><b>CSV-2047</b><small>Carga masiva validada</small></span><span>OP-024</span><span>05 nov 2026 · 13:08</span><span>Staging CSV</span><span class="status done">Registrado</span></div>
-        <div class="audit-row" role="row"><span><b>REV-2046</b><small>Observación de cuadratura</small></span><span>QA-004</span><span>05 nov 2026 · 11:46</span><span>Control interno</span><span class="status review">En revisión</span></div>
+      <div class="section-heading split-heading"><div><p class="eyebrow">03 · Auditoría WORM / JSONB</p><h2>Cada cambio deja<br><span>una huella.</span></h2></div><p>Registro inalterable <strong>append-only</strong> respaldado en PostgreSQL JSONB bajo políticas RLS y cumplimiento de las Leyes 21.719 y 21.459.</p></div>
+
+      <div class="audit-toolbar">
+        <label>Filtrar por canal
+          <select id="audit-canal-filter">
+            <option value="">Todos los canales</option>
+            <option value="Ingreso manual">Ingreso manual</option>
+            <option value="Staging CSV">Staging CSV</option>
+            <option value="Pre-ingesta PDF">Pre-ingesta PDF</option>
+            <option value="Control interno">Control interno</option>
+          </select>
+        </label>
+        <div class="audit-toolbar-right">
+          <span class="worm-badge">WORM · Trigger anti UPDATE/DELETE activo</span>
+          <button type="button" class="button-outline-dark" id="btn-refresh-audit">Actualizar bitácora</button>
+        </div>
+      </div>
+
+      <div class="audit-auth-banner" id="audit-auth-banner" hidden>
+        <span>Inicia sesión con una corredora para ver su historial aislado por RLS.</span>
+        <button type="button" class="button primary" id="btn-audit-login">Acceso Corredoras</button>
+      </div>
+
+      <div class="audit-table" role="table" aria-label="Registros de auditoría WORM">
+        <div class="audit-row audit-head" role="row"><span>Evento</span><span>Usuario</span><span>Fecha y hora</span><span>Canal</span><span>Estado / Diff</span></div>
+        <div id="audit-table-body"></div>
       </div>
     </section></main>
 
@@ -44,8 +67,8 @@
       <div><h3>Contacto oficial en Chile</h3><ul><li><a href="tel:+56223993000">+56 2 2399 3000</a></li><li><a href="mailto:sac.cl@nuamx.com">sac.cl@nuamx.com</a></li><li>La Bolsa 64, Santiago,<br>Región Metropolitana</li></ul></div>
       <div><h3>Enlaces oficiales</h3><ul><li><a href="https://www.nuamx.com/es/contactanos" target="_blank" rel="noopener">Contacto nuam ↗</a></li><li><a href="https://www.cmfchile.cl" target="_blank" rel="noopener">Comisión para el Mercado Financiero ↗</a></li><li><a href="normativa.html">Normativas del prototipo →</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Solo demostración frontend · Sin operaciones reales</span></div>
+    <div class="footer-bottom"><span>© 2026 NuamCodeSolutions · INACAP Proyecto TI 26.2</span><span>Backend operativo en Supabase · RLS Multi-tenant + Log WORM</span></div>
   </footer>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
