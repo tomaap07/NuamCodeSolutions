@@ -40,9 +40,9 @@
           <div class="fake-drop" id="drop-zone">
             <strong>Arrastra tu archivo CSV o PDF aquí</strong>
             <span>CSV o PDF · Máximo 25 MB</span>
-            <input type="file" id="csv-file-input" accept=".csv,.pdf" hidden>
+            <input type="file" id="csv-file-input" class="file-picker-input" accept="*/*" aria-label="Seleccionar archivo CSV o PDF">
             <div class="drop-actions">
-              <button type="button" class="btn-upload-primary" id="btn-select-file">Seleccionar archivo</button>
+              <label class="btn-upload-primary" id="btn-select-file" for="csv-file-input">Seleccionar archivo</label>
               <button type="button" class="btn-upload-ghost" id="btn-load-demo-preview">Cargar ejemplo en vivo</button>
               <button type="button" class="btn-upload-ghost" id="btn-download-demo-csv">Descargar CSV ejemplo</button>
             </div>

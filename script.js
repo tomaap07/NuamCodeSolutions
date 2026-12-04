@@ -682,6 +682,22 @@ function initMantenedorPage() {
 // Page 3: carga-masiva.html (3 Clics reales: Selección -> Preview -> Supabase)
 // ============================================================================
 
+function readLocalFileAsText(file) {
+  if (typeof file.text === "function") {
+    return file.text().catch(() => readWithFileReader());
+  }
+  return readWithFileReader();
+
+  function readWithFileReader() {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => reject(new Error("No se pudo leer el archivo. Prueba guardarlo como CSV UTF-8 e inténtalo otra vez."));
+      reader.readAsText(file, "UTF-8");
+    });
+  }
+}
+
 function buildDemoCsvContent() {
   const header = [
     "ejercicio",
@@ -897,7 +913,7 @@ function initCargaMasivaPage() {
     }
 
     try {
-      const text = await file.text();
+      const text = await readLocalFileAsText(file);
       const parsed = parseCsvText(text);
       appState.pendingFile = { name: file.name, size: file.size, kind: "CSV" };
       appState.csvPreviewRows = parsed;
@@ -908,7 +924,6 @@ function initCargaMasivaPage() {
     }
   };
 
-  selectBtn?.addEventListener("click", () => fileInput?.click());
   fileInput?.addEventListener("change", (ev) => handleFile(ev.target.files?.[0]));
 
   dropZone?.addEventListener("dragover", (ev) => {
@@ -1104,7 +1119,48 @@ async function refreshCurrentPage() {
   ]);
 }
 
+function setupThemeToggle() {
+  const actions = document.querySelector(".header-actions");
+  if (!actions || actions.querySelector(".theme-toggle")) return;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "theme-toggle";
+  button.setAttribute("aria-pressed", "false");
+  button.innerHTML = `
+    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </svg>
+    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"></path>
+    </svg>
+    <span class="sr-only">Cambiar tema</span>`;
+  actions.prepend(button);
+
+  let savedTheme = "light";
+  try {
+    savedTheme = localStorage.getItem("nuam-theme") === "dark" ? "dark" : "light";
+  } catch (_) {}
+  applyTheme(savedTheme);
+
+  button.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const isDark = theme === "dark";
+    button.setAttribute("aria-pressed", String(isDark));
+    button.setAttribute("aria-label", isDark ? "Cambiar a modo diurno" : "Cambiar a modo nocturno");
+    button.title = isDark ? "Cambiar a modo diurno" : "Cambiar a modo nocturno";
+    try {
+      localStorage.setItem("nuam-theme", theme);
+    } catch (_) {}
+  }
+}
+
 async function boot() {
+  setupThemeToggle();
   setupMobileNav();
   initMantenedorPage();
   initCargaMasivaPage();
