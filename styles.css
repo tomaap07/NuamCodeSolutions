@@ -379,3 +379,32 @@ html[data-theme="dark"] .auth-divider span {
 @media (max-width: 380px) {
   .auth-chip div { display: none; }
 }
+
+
+/* Long uploaded filenames and record labels stay within their cards. */
+.file-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+.file-row > div,
+.history-row > div,
+.record-pill-btn,
+.staging-card,
+.upload-card { min-width: 0; }
+.file-row strong,
+.file-row small,
+.history-row strong,
+.history-row small,
+.record-pill-btn strong,
+.record-pill-btn small,
+.staging-head > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+.history-row > div { flex: 1 1 auto; }
+.staging-head { min-width: 0; flex-wrap: wrap; }
+#staging-file-name { display: block; }
+@media (max-width: 650px) {
+  .file-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; }
+  .file-row > div { width: 100%; }
+  .history-row > div { width: 100%; }
+}
