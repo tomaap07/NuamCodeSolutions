@@ -108,7 +108,8 @@ function ensureAuthModal() {
 
   modal = document.createElement("div");
   modal.id = "nuam-auth-modal";
-  modal.className = "nuam-modal-backdrop";
+  const isLoginPage = document.body.dataset.loginPage === "true";
+  modal.className = isLoginPage ? "nuam-modal-backdrop auth-standalone" : "nuam-modal-backdrop";
   modal.hidden = true;
   modal.innerHTML = `
     <div class="nuam-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
@@ -149,14 +150,18 @@ function ensureAuthModal() {
       </form>
     </div>
   `;
-  document.body.appendChild(modal);
+  const authMount = document.querySelector("#auth-mount");
+  (authMount || document.body).appendChild(modal);
 
   const close = () => {
     modal.hidden = true;
   };
-  modal.querySelector(".nuam-modal-close").addEventListener("click", close);
+  const isStandaloneLogin = document.body.dataset.loginPage === "true";
+  const closeButton = modal.querySelector(".nuam-modal-close");
+  if (isStandaloneLogin) closeButton.hidden = true;
+  closeButton.addEventListener("click", close);
   modal.addEventListener("click", (ev) => {
-    if (ev.target === modal) close();
+    if (!isStandaloneLogin && ev.target === modal) close();
   });
 
   const demoButtons = [...modal.querySelectorAll("[data-demo-email]")];
@@ -230,6 +235,30 @@ function openAuthModal() {
   const modal = ensureAuthModal();
   modal.hidden = false;
   return modal;
+}
+
+const APP_PAGE_NAMES = new Set([
+  "index.html",
+  "mantenedor.html",
+  "carga-masiva.html",
+  "auditoria.html",
+  "equipo.html",
+  "normativa.html",
+  "contacto.html",
+  "flujo.html",
+]);
+
+function getPostLoginPage() {
+  const requested = new URLSearchParams(location.search).get("next") || "index.html";
+  const page = requested.split(/[/?#]/)[0];
+  return APP_PAGE_NAMES.has(page) ? page : "index.html";
+}
+
+function goToLoginPage() {
+  const path = location.pathname.split("/").filter(Boolean).pop() || "index.html";
+  const page = path.endsWith(".html") ? path : `${path}.html`;
+  const next = APP_PAGE_NAMES.has(page) ? page : "index.html";
+  location.replace(`login.html?next=${encodeURIComponent(next)}`);
 }
 
 function renderAuthSlot() {
@@ -1171,12 +1200,29 @@ async function boot() {
   initCargaMasivaPage();
   initAuditoriaPage();
 
-  openAuthModal();
+  const isLoginPage = document.body.dataset.loginPage === "true";
   const { data } = await supabase.auth.getSession();
-  if (data.session) ensureAuthModal().hidden = true;
+  if (data.session && isLoginPage) {
+    location.replace(getPostLoginPage());
+    return;
+  }
+  if (!data.session && !isLoginPage) {
+    goToLoginPage();
+    return;
+  }
+
   await syncSession(data.session);
+  if (isLoginPage) openAuthModal();
 
   supabase.auth.onAuthStateChange(async (_event, session) => {
+    if (session && isLoginPage) {
+      location.replace(getPostLoginPage());
+      return;
+    }
+    if (!session && !isLoginPage) {
+      goToLoginPage();
+      return;
+    }
     await syncSession(session);
   });
 }
